@@ -342,20 +342,6 @@ class Eot(Type):
             extension=Eot.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 35 and
-                buf[34] == 0x4C and
-                buf[35] == 0x50 and
-                ((buf[8] == 0x02 and
-                    buf[9] == 0x00 and
-                    buf[10] == 0x01) or
-                (buf[8] == 0x01 and
-                    buf[9] == 0x00 and
-                    buf[10] == 0x00) or
-                    (buf[8] == 0x02 and
-                        buf[9] == 0x00 and
-                        buf[10] == 0x02)))
-
 
 class Ps(Type):
     """
